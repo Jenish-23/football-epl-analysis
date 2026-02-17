@@ -1,0 +1,335 @@
+FOR ATTACKERS
+
+
+1️⃣ FIRST RULE (VERY IMPORTANT)
+
+Before any formula, normalize per 90 minutes:
+
+per_90 = (stat / Min) * 90
+
+
+This removes playing-time bias.
+
+2️⃣ ATTACKER SCORE – FINAL FORMULA (USING YOUR COLUMNS)
+🟢 ATTACKER IMPACT SCORE
+Attacker_Score =
+0.35 × Goal_Threat
++ 0.25 × Finishing_Efficiency
++ 0.20 × Chance_Creation
++ 0.20 × Ball_Progression
+
+
+This weighting is industry-standard and interview-safe.
+
+3️⃣ DEFINE EACH COMPONENT (FROM YOUR DATA)
+🔴 A. Goal Threat (35%)
+
+Columns used: Gls, xG, Sh, SoT, Min
+
+Goal_Threat =
+0.45 × Gls_per_90
++ 0.35 × xG_per_90
++ 0.10 × (SoT / Sh)
++ 0.10 × Sh_per_90
+
+
+Why:
+
+Goals + xG = output + chance quality
+
+Shot accuracy matters
+
+Shot volume matters
+
+🟠 B. Finishing Efficiency (25%)
+
+Columns used: Gls, xG, npxG
+
+Finishing_Efficiency =
+0.60 × (Gls - xG)
++ 0.40 × (npxG_per_90)
+
+
+Why:
+
+Goals − xG = finishing skill
+
+npxG removes penalty bias
+
+🟡 C. Chance Creation (20%)
+
+Columns used: Ast, xAG, PrgP, Cmp_pct
+
+Chance_Creation =
+0.45 × Ast_per_90
++ 0.35 × xAG_per_90
++ 0.10 × PrgP_per_90
++ 0.10 × Cmp_pct
+
+
+Why:
+
+Assists + xAG = real + expected creation
+
+Progressive passing adds value
+
+Passing reliability matters
+
+🔵 D. Ball Progression & 1v1 (20%)
+
+Columns used: Carries, PrgC, Succ
+
+Ball_Progression =
+0.50 × PrgC_per_90
++ 0.30 × Carries_per_90
++ 0.20 × Succ
+
+
+Why:
+
+Progressive carries are elite attacker traits
+
+Take-on success shows 1v1 ability
+
+4️⃣ COMPLETE EXCEL / POWER BI FRIENDLY VERSION
+Per-90 calculations:
+Gls_p90  = (Gls / Min) * 90
+xG_p90   = (xG / Min) * 90
+xAG_p90  = (xAG / Min) * 90
+Ast_p90  = (Ast / Min) * 90
+Sh_p90   = (Sh / Min) * 90
+PrgP_p90 = (PrgP / Min) * 90
+Carries_p90 = (Carries / Min) * 90
+PrgC_p90 = (PrgC / Min) * 90
+
+
+You can implement this directly in Power BI (DAX) or SQL.
+5️⃣ FILTERS YOU MUST APPLY (NON-NEGOTIABLE)
+
+Before ranking:
+
+Min >= 900 (or ≥ 600 minimum)
+
+Pos IN ('FW','AM','RW','LW','ST')
+
+This avoids misleading rankings.
+---------------------------------------------------------
+FOR MID
+
+2️⃣ MIDFIELDER IMPACT SCORE (FINAL FORMULA)
+Midfielder_Score =
+0.30 × Ball_Progression
++ 0.25 × Chance_Creation
++ 0.25 × Possession_Control
++ 0.20 × Defensive_Contribution
+
+
+This balance works for:
+
+CM
+
+AM
+
+DM
+
+Box-to-box midfielders
+
+3️⃣ DEFINE EACH COMPONENT (FROM YOUR DATA)
+
+⚠️ First rule: ALL stats must be per 90 minutes
+
+stat_per_90 = (stat / Min) × 90
+
+🔵 A. Ball Progression (30%)
+
+Columns used: PrgP, PrgC, Carries
+
+Ball_Progression =
+0.45 × PrgP_per_90
++ 0.35 × PrgC_per_90
++ 0.20 × Carries_per_90
+
+
+📌 Why:
+
+Progressive passing = controlling tempo
+
+Progressive carries = advancing play
+
+Carries = involvement
+
+🟡 B. Chance Creation (25%)
+
+Columns used: Ast, xAG, SoT
+
+Chance_Creation =
+0.45 × Ast_per_90
++ 0.40 × xAG_per_90
++ 0.15 × SoT_per_90
+
+
+📌 Why:
+
+Assists + xAG = creative output
+
+Shots on target capture attacking midfield impact
+
+🟢 C. Possession Control (25%)
+
+Columns used: Cmp, Att, Cmp_pct, Touches
+
+Possession_Control =
+0.40 × Cmp_pct
++ 0.30 × Cmp_per_90
++ 0.20 × Touches_per_90
++ 0.10 × Att_per_90
+
+
+📌 Why:
+
+Passing reliability matters most
+
+Touch volume shows central involvement
+
+🔴 D. Defensive Contribution (20%)
+
+Columns used: Tkl, Int, Blocks
+
+Defensive_Contribution =
+0.45 × Tkl_per_90
++ 0.35 × Int_per_90
++ 0.20 × Blocks_per_90
+
+
+📌 Why:
+
+Tackles + interceptions = regaining possession
+
+Blocks = defensive awareness
+
+4️⃣ COMPLETE PER-90 LIST (FROM YOUR TABLE)
+Ast_p90     = (Ast / Min) × 90
+xAG_p90     = (xAG / Min) × 90
+PrgP_p90    = (PrgP / Min) × 90
+PrgC_p90    = (PrgC / Min) × 90
+Carries_p90 = (Carries / Min) × 90
+Cmp_p90     = (Cmp / Min) × 90
+Att_p90     = (Att / Min) × 90
+Touches_p90 = (Touches / Min) × 90
+Tkl_p90     = (Tkl / Min) × 90
+Int_p90     = (Int / Min) × 90
+Blocks_p90  = (Blocks / Min) × 90
+
+5️⃣ FILTERS YOU MUST APPLY (IMPORTANT)
+
+Before ranking midfielders:
+
+Min ≥ 900 (or ≥ 600 minimum)
+
+Pos IN ('CM','DM','AM','LM','RM')
+
+This avoids misleading results.
+-------------------------------------------------------------------
+
+2️⃣ DEFENDER IMPACT SCORE (FINAL FORMULA)
+Defender_Score =
+0.40 × Defensive_Stopping
++ 0.25 × Defensive_Anticipation
++ 0.20 × Possession_Security
++ 0.15 × Ball_Progression
+
+
+This weighting reflects real defender responsibilities.
+
+3️⃣ DEFINE EACH COMPONENT (FROM YOUR DATA)
+
+⚠️ First rule: ALL metrics must be per 90 minutes
+
+stat_per_90 = (stat / Min) × 90
+
+🔴 A. Defensive Stopping (40%)
+
+Columns used: Tkl, Blocks
+
+Defensive_Stopping =
+0.65 × Tkl_per_90
++ 0.35 × Blocks_per_90
+
+
+📌 Why:
+
+Tackles = direct defensive intervention
+
+Blocks = emergency defending
+
+🟠 B. Defensive Anticipation (25%)
+
+Columns used: Int, xG
+
+Defensive_Anticipation =
+0.70 × Int_per_90
++ 0.30 × (1 − xG_per_90)
+
+
+📌 Why:
+
+Interceptions show reading of play
+
+Lower xG conceded = better defensive positioning
+
+(If xG is attacker xG instead of conceded, drop the xG term.)
+
+🟡 C. Possession Security (20%)
+
+Columns used: Cmp_pct, Cmp, Touches
+
+Possession_Security =
+0.45 × Cmp_pct
++ 0.35 × Cmp_per_90
++ 0.20 × Touches_per_90
+
+
+📌 Why:
+
+Modern defenders must retain possession
+
+Passing reliability matters
+
+🔵 D. Ball Progression (15%)
+
+Columns used: PrgP, Carries, PrgC
+
+Ball_Progression =
+0.40 × PrgP_per_90
++ 0.35 × PrgC_per_90
++ 0.25 × Carries_per_90
+
+
+📌 Why:
+
+Progressive defenders are valuable in buildup
+
+Still lower weight than defense
+
+4️⃣ COMPLETE PER-90 LIST (FROM YOUR TABLE)
+Tkl_p90     = (Tkl / Min) × 90
+Blocks_p90  = (Blocks / Min) × 90
+Int_p90     = (Int / Min) × 90
+xG_p90      = (xG / Min) × 90
+Cmp_p90     = (Cmp / Min) × 90
+Touches_p90 = (Touches / Min) × 90
+PrgP_p90    = (PrgP / Min) × 90
+PrgC_p90    = (PrgC / Min) × 90
+Carries_p90 = (Carries / Min) × 90
+
+5️⃣ FILTERS YOU MUST APPLY (NON-NEGOTIABLE)
+
+Before ranking defenders:
+
+Min ≥ 900 (or ≥ 600 minimum)
+
+Pos IN ('CB','LB','RB','LWB','RWB')
+
+This avoids misleading rankings.
+--------------------------------------------------------
+
